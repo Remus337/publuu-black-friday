@@ -1,0 +1,129 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-size: 14px;
+}
+
+.head_banner_main {
+    height: 32px;
+    background: #080808;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin: 0;
+    overflow: hidden;
+    animation: slideDown 0.8s ease-out forwards;
+}
+
+.head_banner_container {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+    padding: 0 15px;
+    box-sizing: border-box;
+    color: #ffffff;
+}
+
+.head_banner_red {
+    color: red;
+}
+
+.head-banner-second {
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 5px;
+    font-weight: 500;
+    padding: 3px 10px;
+}
+
+.head-banner-third {
+    margin: 0 !important;
+    background: #D80027;
+    border: none !important;
+    border-radius: 5px !important;
+    padding: 3px 5px 3px 10px !important;
+    color: #FFFFFF !important;
+    font-weight: 500 !important;
+    cursor: pointer !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 5px;
+}
+
+.head-banner-third img {
+    width: 18px;
+    height: 18px;
+}
+
+@keyframes slideDown {
+    0% {
+        height: 0;
+        opacity: 0;
+    }
+
+    100% {
+        height: 32px;
+        opacity: 1;
+    }
+}
+
+
+@media (max-width: 768px) {
+
+    .head_banner_container {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-rows: 100%;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .head-banner-first,
+    .head-banner-second {
+        grid-column: 1;
+        grid-row: 1;
+
+        justify-self: center;
+
+        animation: fadeLoop 6s infinite;
+        opacity: 0;
+    }
+
+    .head-banner-third {
+        grid-column: 2;
+        z-index: 10;
+    }
+
+    .head-banner-first {
+        animation-delay: 0s;
+    }
+
+    .head-banner-second {
+        animation-delay: 3s;
+    }
+}
+
+@keyframes fadeLoop {
+    0% {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    10% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    45% {
+        opacity: 1;
+    }
+
+    55% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
